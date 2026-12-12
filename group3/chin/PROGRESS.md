@@ -17,8 +17,27 @@
 
 | 日期 | 誰 | 開機 → Release 時間 | 做了什麼 | 產出（HF 連結 + commit hash / 成功率） |
 |---|---|---|---|---|
-| 2026-12-12 | Chin（HF `Olaf12321`） | 約 11:50（台北時間）開機，操作者回報尚未 Release | 手動透過 SSH 完成 GlowsAI 環境建置、Default 與 Wide + Strict Smoke Test、Wide Ingest / Verify，再以 PowerShell `scp` 備份。 | Default 9/10（90%），[cs_smoke_default](https://huggingface.co/datasets/Olaf12321/cs_smoke_default) `be845ca4156086f47dafb6de94d696c51ae05fac`。Wide + Strict 4/10（40%），[cs_smoke_wide](https://huggingface.co/datasets/Olaf12321/cs_smoke_wide) `cc2ba41ec9d560799bfd0bcc737ab129fc74c509`。Wide 另產出兩份 Findings、三張 Coverage Figures。 |
-| 2026-12-12 | Chin（HF `Olaf12321`） | Release 時間待補 | 完成 Baseline 的收集、檢視與上傳，以及 Ingest / Verify。 | 狀態機成功 112/150（74.67%），公開 [cup_stacking_iter1](https://huggingface.co/datasets/Olaf12321/cup_stacking_iter1/tree/5a45622ac80d8185df197bc1499776ea9dde9eca) `5a45622ac80d8185df197bc1499776ea9dde9eca`，另附三張 Coverage Figures 與一張雙相機 Visualizer 截圖。 |
+| 2026-12-12 | Chin（HF `Olaf12321`） | 11:50 → 18:00（台北時間） | 手動透過 SSH 完成 GlowsAI 環境建置、Default 與 Wide + Strict Smoke Test、Wide Ingest / Verify，再以 PowerShell `scp` 備份。 | Default 9/10（90%），[cs_smoke_default](https://huggingface.co/datasets/Olaf12321/cs_smoke_default) `be845ca4156086f47dafb6de94d696c51ae05fac`。Wide + Strict 4/10（40%），[cs_smoke_wide](https://huggingface.co/datasets/Olaf12321/cs_smoke_wide) `cc2ba41ec9d560799bfd0bcc737ab129fc74c509`。Wide 另產出兩份 Findings、三張 Coverage Figures。 |
+| 2026-12-12 | Chin（HF `Olaf12321`） | [同一使用時段](#glowsai-最終資源使用紀錄) | 完成 Baseline 的收集、檢視與上傳，以及 Ingest / Verify。 | 狀態機成功 112/150（74.67%），公開 [cup_stacking_iter1](https://huggingface.co/datasets/Olaf12321/cup_stacking_iter1/tree/5a45622ac80d8185df197bc1499776ea9dde9eca) `5a45622ac80d8185df197bc1499776ea9dde9eca`，另附三張 Coverage Figures 與一張雙相機 Visualizer 截圖。 |
+
+### GlowsAI 最終資源使用紀錄
+
+依操作者提供的 GlowsAI Billing 頁面資料補登。此使用時段完成 Stage A、Stage B 與 Baseline C1–C3。
+
+| 項目 | 紀錄 |
+|---|---|
+| 日期 | 2026-12-12 |
+| GPU | NVIDIA GeForce RTX 4090 |
+| 開機時間（台北時間） | 11:50 |
+| Release 時間（台北時間） | 18:00 |
+| 實際經過時間 | 6 小時 10 分鐘 |
+| 平台顯示時長 | 6 小時 |
+| 每小時費率 | 0.490 Credit |
+| 總費用 | 3.020 Credits |
+| 計費方式 | Pay-as-you-go |
+| Instance 狀態 | `Terminated` |
+
+Release 前已確認 GPU 閒置、無資料收集或模型訓練程序，並核對重要實驗資料已備份到本機、Hugging Face 或 GitHub。
 
 ### 實測數據（第 0 輪後填）
 
@@ -81,7 +100,7 @@ Visualizer 截圖同時呈現 wrist 與 front 相機的第 564/595 幀。原始�
 
 ## 下次起始點（C4 — Diffusion Policy Training）
 
-訓練在 GlowsAI 的 General 環境與 tmux 內進行。開跑前確認下列項目。
+本次 GlowsAI Instance 已終止。下次先依 [ENV_SETUP.md](ENV_SETUP.md) 恢復 GPU 主機上的專案與 General 環境，再從 Hugging Face 下載上方記錄的固定 revision `Olaf12321/cup_stacking_iter1`，存放至 `datasets/Olaf12321/cup_stacking_iter1`。C4 沿用已備份的 112 筆示範。訓練於 tmux 內進行，開跑前確認下列項目。
 
 - **GPU**　用 `nvidia-smi` 確認 GPU、可用 VRAM 與其他程序，並在 `.venv` 確認 PyTorch 可使用 CUDA。
 - **磁碟空間**　用 `df -h` 檢查資料集、訓練輸出與快取所在檔案系統，確認有空間存放資料、Log 及四次預定 checkpoint。檢查 `outputs/train/dp_iter1` 可作為新 run 的輸出目錄。
@@ -97,7 +116,3 @@ Visualizer 截圖同時呈現 wrist 與 front 相機的第 564/595 幀。原始�
 | C5 Rollout Evaluation | `eval/cup_stacking_eval.py`，固定 `--eval_rounds=50 --seed=42` |
 
 訓練與 Rollout 的執行流程見 [WORKFLOW §4](../WORKFLOW.md#4-階段-c第-1-輪-baseline預設設定)。
-
-## 待補交接資訊
-
-- GlowsAI 實際 Release 時間尚未確認，待補登。
