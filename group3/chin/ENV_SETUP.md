@@ -11,7 +11,7 @@
 | OS | Ubuntu 24.04.1 LTS |
 | 映像預裝套件 | Isaac Sim `5.1.0-rc.19`、Isaac Lab `2.3.2` |
 | 工具 | Git `2.43.0`、Make `4.3`、GCC `13.2.0`、CMake `3.28.3`、uv `0.13.14`，FFmpeg 已安裝，tmux 已使用 |
-| 遠端 checkout | `/home/glows/projects/physical-ai26-course-project-group3` |
+| 遠端 checkout | `<repo-root>` |
 
 | 環境 | 用途 | 當次基本檢查 |
 |---|---|---|
@@ -24,7 +24,7 @@ GlowsAI 登入時會自動啟用 Conda 的 `env_isaaclab`。當次遇到 `Module
 
 `make launch-gen` 透過 `scripts/gen_env.sh` 載入 `~/.bashrc`，曾使 Conda 與 `.venv` 同時啟用。`make launch-sim` 也會設定 `SIM_RCFILE=1`，使 `scripts/sim_env.sh` 載入 `~/.bashrc`。當次將清理限制在工作 shell 內，直接啟用所需環境即可。參考 [Makefile](../../Makefile)、[gen_env.sh](../../scripts/gen_env.sh) 和 [sim_env.sh](../../scripts/sim_env.sh)。
 
-在每個用於安裝或實驗的 GlowsAI shell，包括新開的 tmux pane，先執行當次實測有效的清理步驟。
+在每個用於安裝或實驗的 GlowsAI shell，包括新開的 tmux pane，先將下方的 `<repo-root>` 換成 GlowsAI 上的專案根目錄，再執行當次實測有效的清理步驟。
 
 ```bash
 unset PYTHONPATH
@@ -38,7 +38,7 @@ unset PYTHONPATH
 unset LD_LIBRARY_PATH
 
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/glows/projects/physical-ai26-course-project-group3
+cd '<repo-root>'
 ```
 
 ## 安裝與啟用
@@ -81,15 +81,15 @@ PY
 
 1. 在 GlowsAI SSH shell 用 `tmux new -s work` 建立 session，在 pane 內依上方流程清理並啟用環境。`Ctrl+b` 後按 `d` 可 detach，SSH 重連後用 `tmux attach -t work` 接回。
 2. 收集、Ingest、Verify 各自使用可辨識的 Log 檔名。後續可以在 Bash 先設 `set -o pipefail`，再於實驗命令後接 `2>&1 | tee "$log_file"`，保留 stdout、stderr 和命令失敗狀態。另記錄含時區的開始、結束與各嘗試耗時，並在寫檔完成後確認 dataset metadata、Findings 和圖檔齊全。
-3. 本次以 Windows PowerShell 的 `scp` 備份。下方為後續操作範例，將 `<ssh-port>`、`<ssh-host>` 換成 GlowsAI Access 頁提供的值，將 `<remote-log-dir>` 換成當次 Log 所在的遠端目錄，只挑選要備份的檔案。
+3. 本次以 Windows PowerShell 的 `scp` 備份。下方為後續操作範例，將 `<ssh-port>`、`<ssh-host>` 換成 GlowsAI Access 頁提供的值，將 `<remote-log-dir>` 換成當次 Log 所在的遠端目錄，將 `<repo-root>` 換成 GlowsAI 上的專案根目錄，將 `<backup-dir>` 換成 Windows 上的本機備份路徑。只挑選要備份的檔案。
 
    ```powershell
-   $backup = 'C:\Users\user\Desktop\PhysicalAI_Backup'
+   $backup = '<backup-dir>'
    $sshPort = '<ssh-port>'
    $sshHost = '<ssh-host>'
    $remoteLogDir = '<remote-log-dir>'
    $logs = Join-Path $backup 'logs'
-   $remoteStore = '/home/glows/projects/physical-ai26-course-project-group3/stores/cs_smoke_wide'
+   $remoteStore = '<repo-root>/stores/cs_smoke_wide'
    New-Item -ItemType Directory -Force -Path $logs | Out-Null
    scp -P $sshPort "glows@${sshHost}:$remoteLogDir/verify_smoke_wide.log" $logs
    scp -P $sshPort -r "glows@${sshHost}:$remoteStore" $backup

@@ -62,7 +62,7 @@ uv run python scripts/store.py verify --store stores/cs_smoke_wide \
 
 ## 本機備份
 
-WSL 中已確認 `/mnt/c/Users/user/Desktop/PhysicalAI_Backup/` 有以下 14 個檔案。此份紀錄引用 Log 和 Findings 的摘要，三張 PNG 放在本目錄的 `smoke_test_results/`。
+WSL 中已確認 `<backup-dir>/` 有以下 14 個檔案。此份紀錄引用 Log 和 Findings 的摘要，三張 PNG 放在本目錄的 `smoke_test_results/`。
 
 | 備份子目錄 | 檔案 |
 |---|---|
@@ -76,4 +76,4 @@ WSL 中已確認 `/mnt/c/Users/user/Desktop/PhysicalAI_Backup/` 有以下 14 個
 
 - 每組只有 10 次嘗試。Wide 同時使用更廣的場景分布和更嚴格的存檔條件。杯位範圍、Strict 判定及其交互作用都可能影響結果，現有紀錄無法區分其影響。後續診斷可用同一組 seed 與起始場景搭配兩種判定，記錄失敗階段與最終杯位偏移和高度，並以較多嘗試比較預設與放寬分布。
 - 兩組的總 wall-clock 耗時與逐次耗時均未另行記錄。VM 用量估算待 Baseline 取得實際計時後再更新。
-- 下一個正式階段為 Phase C，先按組內流程以 Default Task 收集 `cup_stacking_iter1`，以 150 次嘗試作為規劃值。記錄嘗試數、成功數、`total_episodes` 和實際耗時，再用 LeRobot visualizer 檢查起訖畫面及兩台相機。接著保留相同 Spec 執行 Baseline Ingest 與 Verify，備份報告、Coverage Figures 和公開資料集 commit。參考 [WORKFLOW §4](../WORKFLOW.md#4-階段-c第-1-輪-baseline預設設定)。
+- 依組內流程，Baseline 採用 Default Task 和相同的 Spec。已完成的收集、檢視、上傳及驗證結果，以及下次的 C4 訓練交接，見 [PROGRESS.md](PROGRESS.md#baseline-實驗紀錄c1c3)。
