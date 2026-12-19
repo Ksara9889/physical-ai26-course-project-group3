@@ -8,8 +8,8 @@
 
 | 輪次 | 錄資料 | 驗證 | 訓練 | 評估 | 比較 |
 |---|---|---|---|---|---|
-| 第 1 輪（預設設定） | 完成，112 筆 | 完成，未達標（7/27 格） | 完成，40k 步 | 完成，最高 8%，**需用新版程式重跑** | 完成，重跑評估後要更新 |
-| 第 2 輪（Wide + 嚴格存檔 + 動作修正） | 完成，A+B 批合併共 402 筆 | 完成，達標（27/27 格） | 完成，100k 步（Diffusion Policy） | 完成（`num_envs=1`），最高 **70.0%（35/50，`080000`）** | 完成（`080000` 50/50 覆蓋內，35/50 成功） |
+| 第 1 輪（預設設定） | 完成，112 筆 | 完成，未達標（7/27 格） | 完成，40k 步 | 修正版重跑完成（`num_envs=1`），最高 **8%（4/50，`040000`）** | 完成，4 組修正版 Compare |
+| 第 2 輪（Wide + 嚴格存檔 + 動作修正） | 完成，A+B 批合併共 402 筆 | 完成，達標（27/27 格） | 完成，100k 步（Diffusion Policy） | 完成（`num_envs=1`），最高 **70.0%（35/50，`080000`）** | 完成，5 組均 50/50 全軸覆蓋；最佳 `080000` 35/50 成功 |
 
 ## 工作紀錄
 
@@ -19,13 +19,14 @@
 | 12/12 | Chin | 環境建置、小測試 | 預設 9/10、Wide + 嚴格 4/10 | 待補 | 與下一行合計 3.02 |
 | 12/12 | Chin | 第 1 輪錄資料、上傳、驗證 | 150 次存下 112 筆：[cup_stacking_iter1](https://huggingface.co/datasets/Olaf12321/cup_stacking_iter1/tree/5a45622ac80d8185df197bc1499776ea9dde9eca) | `1cb33ba` | 見上一行 |
 | 12/14 上傳 | 梁宛琪 | 第 1 輪訓練（Diffusion Policy，40k 步，batch 32） | [4 個 checkpoint](https://huggingface.co/Liang0126/cup-stacking-dp-iter1/tree/ba11d6ea63f9b3b1869df5d945f6ce331de3b880)、[W&B](https://wandb.ai/pai-group3/physical-ai26-course-project-group3/runs/hafx4drq) | `1cb33ba` | 待補 |
-| 12/15 | Ksara9889（GitHub 帳號） | 把課程的修正合併進 `main` | 見下方「待處理」第 1 點 | `b91afbe` | 0 |
+| 12/15 | Ksara9889（GitHub 帳號） | 把課程的修正合併進 `main` | 見下方「第 1 輪數據」的修正版評估 | `b91afbe` | 0 |
 | 12/15 | 梁宛琪 | 第 1 輪評估，4 個 checkpoint 各 50 回合，seed 42 | [評估紀錄](https://huggingface.co/Liang0126/cup-stacking-dp-iter1/tree/8eaafdd9839b1bd135684eb0182d4aacc2c36c0f/documentation/rollout)、[說明](https://huggingface.co/Liang0126/cup-stacking-dp-iter1/blob/main/documentation/C5_Stage1_Validation_Results.md) | 修正前的舊版（本人已確認） | 0（本機 RTX 4090，待本人確認） |
-| 12/16 | 陳世諺 | 第 1 輪驗證整理與比較分析 | [分析報告](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1) | 待補 | 0（本機執行） |
+| 12/16 | 陳世諺 | 第 1 輪資料驗證、修正版 Rollout 紀錄核對及 4 組 C6 Compare | [分析報告、12 張 Compare 圖及版本紀錄](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1/tree/4ab1363ef0c6c7431f21254b437eae36ff7d2385)；最高 40k 為 4/50（8%） | `b91afbe` | 0（本機執行） |
 | 12/16 | Raymond | 修正嚴格版狀態機的動作時間和放下高度 | 同一批 96 個起始位置，成功 49 → 91 | `a68e8fb` | 與下一行合計約 3.3（依時間估算，待確認） |
 | 12/16 | Raymond | 第 2 輪 A 批錄資料、合併、驗證、上傳 | 225 次存下 195 筆：[cup_stacking_iter2a](https://huggingface.co/datasets/Raymond0330/cup_stacking_iter2a/tree/e94c68b6646e26c0692e094e789a263d1bcb1e87) | `a68e8fb` | 見上一行 |
 | 12/17–12/18 | 劉哲立 | 第 2 輪合併資料集（402 筆）驗證與訓練（Diffusion Policy，100k 步，batch 32，seed 42） | [verify 27/27 達標](https://huggingface.co/ksaraaaaa/cup-stacking-dp-iter2/blob/8867d5a6dd51dbc4a2eeea5e8ce4c393424216c8/logs/verify_iter2.log)、[5 個 checkpoint 與報告](https://huggingface.co/ksaraaaaa/cup-stacking-dp-iter2/tree/8867d5a6dd51dbc4a2eeea5e8ce4c393424216c8)、[W&B（`6y87r9bc`，11h 23m 39s，loss 0.001）](https://wandb.ai/pai-group3/physical-ai26-course-project-group3/runs/6y87r9bc) | `c8dd99a` | 0 |
 | 12/18–12/19 | 劉哲立 | 第 2 輪評估（5 個 checkpoint 各 50 回合，seed 42；發現 `num_envs=4` 集中 `env_0` 偏差後改以 `num_envs=1` 完整重跑）與最佳組 `store.py compare` | 最高 **70.0%（35/50，`080000`）**，覆蓋內 50/50；[完整報告與紀錄](https://huggingface.co/ksaraaaaa/cup-stacking-dp-iter2/blob/8867d5a6dd51dbc4a2eeea5e8ce4c393424216c8/README.md) | `c8dd99a` | 0 |
+| 12/19 | 陳世諺 | 第 2 輪資料獨立驗證、5 組 C6 Compare、跨輪次配對分析及成果公開上傳 | [完整中文報告、18 張分析圖、5 組 JSONL 與校驗紀錄](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter2/tree/62e9d53803911b7b0b84553c1e380a65504032cb)；27/27 格達標、各組全軸覆蓋 50/50；相同 50 組情境中 32 組由失敗轉成功、1 組由成功轉失敗 | [PROVENANCE.txt](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter2/blob/62e9d53803911b7b0b84553c1e380a65504032cb/PROVENANCE.txt) | 0（本機執行） |
 
 Chin 的詳細紀錄目前在 [`chin-experiments` 分支](https://github.com/Ksara9889/physical-ai26-course-project-group3/tree/chin-experiments/group3/chin)，還沒合併進 `main`。
 
@@ -40,16 +41,18 @@ Chin 的詳細紀錄目前在 [`chin-experiments` 分支](https://github.com/Ksa
 | 燈光 | 2/9 |
 | 合計 | 7/27（25.93%） |
 
-### 成功率（舊版程式，重跑後更新）
+### 成功率（正式採用修正版單環境重跑）
 
 | Checkpoint | 舊版程式 | 新版程式重跑 |
 |---|---|---|
-| 010000 | 1/50（2%） | 待補 |
-| 020000 | 4/50（8%） | 待補 |
-| 030000 | 2/50（4%） | 待補 |
-| 040000 | 2/50（4%） | 待補 |
+| 010000 | 1/50（2%） | 1/50（2%） |
+| 020000 | 4/50（8%） | 0/50（0%） |
+| 030000 | 2/50（4%） | 2/50（4%） |
+| **040000** | 2/50（4%） | **4/50（8%）** |
 
-四組合計，藍杯在涵蓋範圍內成功 9/85，範圍外 0/115。
+舊版四組合計，藍杯在涵蓋範圍內成功 9/85，範圍外 0/115（僅保留歷史紀錄，不作正式比較）。
+
+修正版使用 seed 42、`num_envs=1`、每組 50 回合，每回合 20 秒；四組初始因素皆完全相同。最佳 40k 的藍杯、粉杯及燈光覆蓋率分別為 18/50、4/50、10/50；全軸覆蓋為 0/50。正式結果與圖表見 [修正版 Rollout 原始紀錄](https://huggingface.co/Liang0126/cup-stacking-dp-iter1/tree/c79cbdfe7fbce5f207a3b7a30017bd910d6f8707)、[陳世諺 C6 分析](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1/tree/4ab1363ef0c6c7431f21254b437eae36ff7d2385)。
 
 ### 實測時間（RTX 4090）
 
@@ -155,9 +158,27 @@ Chin 的詳細紀錄目前在 [`chin-experiments` 分支](https://github.com/Ksa
 - 覆蓋外（Outside）：**0/0**
 - 結論：`RESULT: the dataset covers every rollout run on every axis`（[compare log](https://huggingface.co/ksaraaaaa/cup-stacking-dp-iter2/blob/8867d5a6dd51dbc4a2eeea5e8ce4c393424216c8/logs/compare_dp_iter2_best_env1.log)）
 
+## 兩輪 C6 獨立驗證與配對分析（陳世諺，12/19 完成）
+
+以相同兩份驗證規格（每格至少 4 筆）在本機重新執行第 2 輪 Ingest、Verify 及全部 5 組單環境 Compare，不需使用 GlowsAI 點數。第二輪 402 筆資料共 311,550 frames，三項各 9/9 格達標，所有 checkpoint 均全軸覆蓋 50/50。
+
+| 指標 | 第 1 輪（修正版） | 第 2 輪 |
+|---|---:|---:|
+| 訓練資料 | 112 筆 | 402 筆 |
+| 藍杯／粉杯／燈光達標格數 | 4/9、1/9、2/9 | 9/9、9/9、9/9 |
+| 網格達標合計 | 7/27（25.93%） | 27/27（100%） |
+| 最佳 checkpoint | 40k | 80k |
+| 最佳 checkpoint 全軸 Rollout 覆蓋 | 0/50 | 50/50 |
+| 最佳成功率 | 4/50（8%） | 35/50（70%） |
+| 相同 40k 步數成功率 | 4/50（8%） | 24/50（48%） |
+
+跨輪次核對兩組最佳模型的 evaluation script SHA256、task、seed、num_envs、episode length、robot base、fixed objects 皆一致，50/50 回合初始因素完全一致。配對結果：失敗→成功 32、成功→成功 3、失敗→失敗 14、成功→失敗 1。原本失敗的 46 回合中 32 回合改善（69.57%）。最佳成功率相差 62 個百分點；因資料量、收集範圍、存檔條件、動作與訓練步數同時改變，不能單獨歸因於資料覆蓋改善。全軸達標是各項邊際網格達標，並非所有聯合條件都有足夠示範，也不代表任務必然成功。
+
+成果已公開上傳：[第 1 輪 C6 修正版](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1/tree/4ab1363ef0c6c7431f21254b437eae36ff7d2385)、[第 2 輪 C6 中文報告與跨輪比較](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter2/tree/62e9d53803911b7b0b84553c1e380a65504032cb)。第二輪 37 個成果檔案經遠端逐檔 SHA-256 驗證一致，含 15 張 Compare 圖、3 張 Verify 圖及 5 份正式 Rollout JSONL。
+
 ## 待處理
 
-1. **用最新的 `main`（並使用 `--num_envs=1`）重跑第 1 輪評估**。四組都用 seed 42，起始條件卻從第一次成功之後開始不同，符合修正前程式的行為。舊版評估時的手臂阻尼是 4、夾爪是 100，錄資料時都是 10，所以目前的成功率可能不準。資料和模型不用重做。
+1. **第 1 輪修正版評估與 C6 更新已完成**：採單環境、seed 42 的重跑結果，詳見 [原始紀錄](https://huggingface.co/Liang0126/cup-stacking-dp-iter1/tree/c79cbdfe7fbce5f207a3b7a30017bd910d6f8707) 與 [C6 分析](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1/tree/4ab1363ef0c6c7431f21254b437eae36ff7d2385)；舊版結果只保留作歷史對照。
 2. **補齊第 2 輪 B 批錄製細節紀錄**（B 批已合併進 `Raymond0330/cup_stacking_iter2` 並完成訓練與評估，相關錄製點數與基本資訊待負責組員補上）。
 3. **補上完整的評估 log**。報告提到的 `C4_local_artifacts/` 和 `robot-inference-src/` 還在組員電腦裡。
 4. **補上訓練的點數**，並確認 GlowsAI 目前餘額。
