@@ -1,8 +1,8 @@
 # Learning to Stack Cups from Evaluation Feedback
 
 TAICA Physical AI · Fall 2026 · Entry Level · Group 3  
-Members: TBD  
-Date: December 19, 2026
+Members: (M11415097), (M11515114), (M11502114), (M11515111), (M11409201), (M11415109)  
+Date: December 20, 2026
 
 ## 1. Task Description
 
@@ -151,12 +151,12 @@ We would compare two equal-sized collections, one sampled uniformly and one targ
 
 | Member and student ID | Responsibilities | Contribution |
 |---|---|---:|
-| TBD | Task configuration, controller timing, release height and verification specifications | TBD |
-| TBD | Environment setup, baseline collection, visualization and initial verification | TBD |
-| TBD | Baseline training and rollout evaluation before and after the simulator updates | TBD |
-| TBD | Coverage verification, paired rollout analysis and data provenance checks | TBD |
-| TBD | Iteration 2 demonstration collection and dataset consolidation | TBD |
-| TBD | Simulator updates, Iteration 2 training, evaluation, failure analysis and report | TBD |
+| (M11415097) | Iteration 2 demonstration data collection and dataset consolidation | 16.67% |
+| (M11515114) | Iteration 1 data collection, dataset visualization, and Iteration 1 data verification | 16.67% |
+| (M11502114) | Iteration 1 policy training and rollout evaluation | 16.67% |
+| (M11515111) | Iteration 1 data verification, Iteration 2 evaluation comparison, paired rollout analysis, and provenance checks | 16.67% |
+| (M11409201) | Iteration 2 demonstration data collection and dataset consolidation | 16.67% |
+| (M11415109) | Iteration 2 policy training and rollout evaluation, failure analysis and report writing | 16.67% |
 | **Total** | | **100%** |
 
 ## 7. Resources
@@ -168,7 +168,7 @@ We would compare two equal-sized collections, one sampled uniformly and one targ
 | Evaluation archives | [Baseline](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter1/tree/4ab1363ef0c6c7431f21254b437eae36ff7d2385) | [Paired analysis](https://huggingface.co/datasets/stevenchen0405/cup-stacking-c6-iter2/tree/62e9d53803911b7b0b84553c1e380a65504032cb) |
 | Training logs | [Baseline run](https://wandb.ai/pai-group3/physical-ai26-course-project-group3/runs/hafx4drq) | [Iteration 2 run](https://wandb.ai/pai-group3/physical-ai26-course-project-group3/runs/6y87r9bc) |
 
-[Group 3 GitHub repository](https://github.com/Ksara9889/physical-ai26-course-project-group3/tree/a0fdb9cd101bfc8207ec11581a5ea61bf49de590) · [LeRobot](https://github.com/huggingface/lerobot) · [Dataset Visualizer](https://huggingface.co/spaces/lerobot/visualize_dataset)
+[Group 3 GitHub repository](https://github.com/Ksara9889/physical-ai26-course-project-group3/tree/a0fdb9cd101bfc8207ec11581a5ea61bf49de590) 
 
 ## References
 
